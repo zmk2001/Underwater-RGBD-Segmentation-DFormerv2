@@ -1,2 +1,28 @@
-# Underwater-RGBD-Segmentation-DFormerv2
-基于DFormerv2的水下RGB-D语义分割 | 适配SUIM数据集 | Depth Anything V2深度估计
+# Underwater-RGBD-Semantic-Segmentation-DFormerv2
+✨ 基于DFormerv2的水下RGB-D语义分割算法 | 核心算法实现
+
+## 项目简介
+针对水下场景**光照衰减、纹理模糊、颜色失真**导致的语义分割难题，本项目将CVPR前沿的DFormerv2 RGB-D分割框架从室内场景迁移至水下环境，构建了高效、高精度的水下机器人视觉感知方案。
+
+核心创新：
+- 采用**几何自注意力（GSA）** 替代传统双流特征融合，摆脱对水下受损纹理信息的依赖
+- 引入**Depth Anything V2** 生成伪深度图，作为几何先验引导Transformer聚焦目标结构特征
+- 通过**轴分解注意力机制**降低计算复杂度，实现精度与推理速度的双重提升
+- 在SUIM水下分割数据集上完成全流程验证，适配水下生态监测、机器人作业等场景
+
+## 性能指标（SUIM Dataset）
+| 指标       | 数值    | 核心类别（珊瑚礁） |
+|------------|---------|--------------------|
+| mIoU       | 76.32%  | 70.01%             |
+| mAcc       | 83.33%  | -                  |
+| mF1        | 85.67%  | -                  |
+
+✅ 相比传统Transformer模型，推理速度大幅提升，mIoU指标领先
+
+## 技术栈
+- 框架：PyTorch
+- 核心模型：DFormerv2、Depth Anything V2
+- 数据集：SUIM（水下语义分割数据集）
+- 任务：RGB-D语义分割、单目深度估计
+
+## 项目结构
